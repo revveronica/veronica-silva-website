@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".42" r=".65"><stop offset="0" stop-color="#d9b866"/><stop offset=".6" stop-color="#b38a35"/><stop offset="1" stop-color="#8e6a24"/></radialGradient>
+<linearGradient id="p" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#efe3c6"/><stop offset=".45" stop-color="#fffdf7"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="pb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e6d5ad"/><stop offset=".5" stop-color="#f8f1e1"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="200" height="200" fill="url(#bg)"/>
+<circle cx="100" cy="108" r="78" fill="url(#glow)"/>
+<g stroke="#b8924a" stroke-width=".9" stroke-linejoin="round">
+<!-- back petals -->
+<path d="M100 140C80 128 62 104 58 74C78 86 94 108 100 140Z" fill="url(#pb)"/>
+<path d="M100 140C120 128 138 104 142 74C122 86 106 108 100 140Z" fill="url(#pb)"/>
+<!-- outer low petals -->
+<path d="M96 142C72 142 44 132 28 112C52 108 78 120 96 142Z" fill="url(#pb)"/>
+<path d="M104 142C128 142 156 132 172 112C148 108 122 120 104 142Z" fill="url(#pb)"/>
+<!-- side petals -->
+<path d="M98 142C78 134 62 114 60 90C80 98 94 118 98 142Z" fill="url(#p)"/>
+<path d="M102 142C122 134 138 114 140 90C120 98 106 118 102 142Z" fill="url(#p)"/>
+<!-- center petal -->
+<path d="M100 142C86 124 84 92 100 56C116 92 114 124 100 142Z" fill="url(#p)"/>
+<!-- front petals -->
+<path d="M100 146C82 146 64 138 52 124C72 120 90 128 100 146Z" fill="url(#p)"/>
+<path d="M100 146C118 146 136 138 148 124C128 120 110 128 100 146Z" fill="url(#p)"/>
+</g>
+<path d="M62 152Q100 160 138 152" stroke="#fff7e6" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>
+</svg>
