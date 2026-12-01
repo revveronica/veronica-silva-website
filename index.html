@@ -7,7 +7,7 @@
 <meta name="description" content="Rev. Veronica Silva is the Senior Minister at Pacific Coast Center for Spiritual Living. Workshops, spiritual coaching, and talks on being both human and divine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Roboto:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --teal:#123b43;
@@ -20,17 +20,33 @@
   --cream-soft:#fbf6ee;
   --ink:#16272b;
   --radius:22px;
+  /* soft & spiritual palette */
+  --ivory:#fbf8f4;
+  --blush:#f4e4e1;
+  --lavender:#e9e3f0;
+  --sage:#b7c4b1;
+  --mauve:#94712a;
+  --mauve-dark:#7a5c20;
+  --plum:#3f3549;
+  --plum-soft:#6b5f74;
+  --gold:#c9a96e;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'Jost',system-ui,sans-serif;
+  /* readable type scale */
+  --text:1.1875rem;   /* 19px paragraphs */
+  --text-sm:1rem;     /* 16px small text */
+  --label:.875rem;    /* 14px labels */
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
   --sans:'Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:var(--sans);color:var(--ink);background:var(--cream-soft);line-height:1.7;font-size:18px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--body);font-weight:400;color:var(--ink);background:var(--ivory);line-height:1.75;font-size:19px;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{width:min(1120px,92%);margin-inline:auto}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
-.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--rust)}
+.eyebrow{font-size:var(--label);letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--rust)}
 .on-dark .eyebrow{color:var(--tan)}
 .btn{display:inline-block;padding:.95rem 1.7rem;border-radius:12px;font-weight:500;text-decoration:none;font-size:1rem;transition:transform .2s,background .2s,box-shadow .2s}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
@@ -40,27 +56,38 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacin
 .btn-line:hover{background:rgba(216,197,168,.15);transform:translateY(-2px)}
 
 /* NAV */
-header.nav{position:sticky;top:0;z-index:50;background:rgba(18,59,67,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(216,197,168,.18)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
-.brand{font-family:var(--serif);font-size:1.25rem;color:var(--cream);text-decoration:none;font-weight:600;white-space:nowrap}
-.nav nav{display:flex;gap:1.6rem;align-items:center}
-.nav nav a{color:var(--tan);text-decoration:none;font-size:.95rem;font-weight:500}
-.nav nav a:hover{color:#fff}
-.nav nav a.pill{background:var(--rust);color:#fff3e4;padding:.5rem 1.1rem;border-radius:10px}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(251,248,244,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(168,130,50,.18)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.brand{font-family:var(--display);font-size:1.55rem;color:var(--plum);text-decoration:none;font-weight:600;white-space:nowrap;letter-spacing:.01em}
+.nav nav{display:flex;gap:2rem;align-items:center}
+.nav nav a{font-family:var(--body);color:var(--plum-soft);text-decoration:none;font-size:var(--text-sm);font-weight:400;letter-spacing:.04em}
+.nav nav a:hover{color:var(--mauve-dark)}
+.nav nav a.pill{background:var(--mauve);color:#fff;padding:.55rem 1.35rem;border-radius:999px}
+.nav nav a.pill:hover{background:var(--mauve-dark);color:#fff}
 @media(max-width:760px){.nav nav a:not(.pill){display:none}}
 
 /* HERO */
-.hero{background:var(--teal);color:var(--cream);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:auto -10% -40% auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(135,59,34,.38),transparent 68%)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center;padding:5.5rem 0 6rem;position:relative}
-.hero h1{font-size:clamp(2.4rem,5.2vw,4rem);color:var(--cream);margin:1rem 0 1.4rem}
-.hero h1 em{color:var(--tan);font-weight:400}
-.hero p.lede{font-size:1.2rem;color:var(--tan);max-width:34em;margin-bottom:2.2rem}
+.hero{background:var(--ivory);color:var(--plum);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(251,248,244,.9) 0%,rgba(251,248,244,.7) 40%,rgba(251,248,244,0) 62%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;padding:6.5rem 0 7.5rem;position:relative}
+.hero .wrap>div:first-child{position:relative;z-index:2}
+.hero .eyebrow{font-family:var(--body);color:#8a6a26;letter-spacing:.28em;font-weight:400}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.08;color:var(--plum);margin:1.1rem 0 1.6rem;letter-spacing:-.005em}
+.hero h1 .nw{white-space:nowrap}
+.hero h1 em{display:block;color:#a88232;font-weight:400}
+.hero p.lede{font-family:var(--body);font-weight:400;font-size:var(--text);line-height:1.8;color:var(--plum-soft);max-width:32em;margin-bottom:2.6rem}
 .hero .cta{display:flex;gap:1rem;flex-wrap:wrap}
-.portrait{position:relative;justify-self:center;width:min(100%,400px)}
-.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:200px 200px var(--radius) var(--radius);box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.portrait::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--tan);border-radius:200px 200px var(--radius) var(--radius);z-index:-1;opacity:.55}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:3.5rem 0 4.5rem;gap:3rem}.portrait{width:min(78%,340px)}}
+.hero .btn{font-family:var(--body);border-radius:999px;letter-spacing:.03em;padding:1rem 1.9rem}
+.hero .btn-rust{background:var(--mauve);color:#fff}
+.hero .btn-rust:hover{background:var(--mauve-dark);box-shadow:0 10px 24px rgba(122,92,32,.3)}
+.hero .btn-line{border:1.5px solid rgba(63,53,73,.35);color:var(--plum)}
+.hero .btn-line:hover{background:rgba(255,255,255,.55)}
+.hero .btn:focus-visible{outline-color:var(--mauve)}
+.portrait{position:relative;justify-self:center;align-self:end;width:min(100%,440px);aspect-ratio:1000/1306;margin-bottom:-7.5rem}
+.portrait .bloom{position:absolute;z-index:0;width:380%;aspect-ratio:1;left:50%;top:42%;transform:translate(-50%,-50%);background:url(assets/lotus-top.svg) center/contain no-repeat;pointer-events:none}
+.portrait::before{content:"";position:absolute;z-index:1;left:-5%;right:-5%;top:0;height:75%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,228,.95),rgba(201,169,110,.18) 55%,transparent 72%);filter:blur(18px)}
+.portrait .photo{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 12px 24px rgba(63,53,73,.12))}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:4rem 0 5rem;gap:3.5rem}.portrait{width:min(86%,360px);margin-bottom:-5rem}}
 
 /* swatch strip echoing brand file */
 .strip{display:grid;grid-template-columns:3fr 1.6fr 1fr .6fr;height:14px}
@@ -68,16 +95,33 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(18,59,67,.96);backdr
 
 /* ABOUT */
 section{padding:6rem 0}
-.about{background:var(--cream)}
-.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
-.about img{width:100%;border-radius:var(--radius);box-shadow:0 20px 45px rgba(18,59,67,.2)}
-.about h2{font-size:clamp(2rem,3.6vw,2.8rem);color:var(--teal);margin:.8rem 0 1.4rem}
-.about p{margin-bottom:1.2rem;color:#2a3d41}
-.about p.big{font-family:var(--serif);font-size:1.35rem;line-height:1.5;color:var(--teal);font-style:italic}
-.creds{list-style:none;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.creds li{background:var(--cream-soft);border-left:4px solid var(--rust);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:.95rem;line-height:1.45}
-.creds b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--teal);font-weight:600}
-@media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:2.5rem}.about img{max-width:380px}.creds{grid-template-columns:1fr}}
+.about{background:linear-gradient(180deg,#f7f0e5 0%,var(--ivory) 100%);position:relative;overflow:hidden;padding:7.5rem 0 7rem}
+.about::before{content:"";position:absolute;width:820px;height:820px;right:-330px;top:-330px;background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.45;pointer-events:none}
+.about::after{content:"";position:absolute;width:900px;height:900px;left:-380px;bottom:-400px;background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.5;pointer-events:none;transform:rotate(18deg)}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start;position:relative;z-index:1}
+.about-left{position:relative;z-index:1;justify-self:center;width:min(100%,480px);display:flex;flex-direction:column;gap:2.6rem;padding-top:.5rem}
+.about-photo{position:relative}
+.about-quote{margin:0 auto;max-width:27rem;text-align:center}
+.about-quote::before{content:"";display:block;width:40px;height:27px;margin:0 auto 1rem;background:url(assets/lotus-line.svg) center/contain no-repeat}
+.about .about-quote p{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.6rem,2.2vw,1.75rem);line-height:1.45;color:#8a6a26;margin:0}
+.about-quote cite{display:block;margin-top:.8rem;font-family:var(--body);font-style:normal;font-size:var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--plum-soft)}
+.about-photo .cut{position:relative;width:100%;height:auto;border-radius:24px;box-shadow:0 24px 50px rgba(63,53,73,.16)}
+.about .eyebrow{font-family:var(--body);color:#8a6a26;letter-spacing:.28em;font-weight:400;display:flex;align-items:center;gap:.7rem}
+.about .eyebrow::before{content:"";width:34px;height:23px;background:url(assets/lotus-line.svg) center/contain no-repeat}
+.about h2{font-family:var(--display);font-weight:500;font-size:clamp(2.3rem,4.2vw,3.4rem);line-height:1.1;color:var(--plum);margin:.9rem 0 1.4rem}
+.about h2 em{display:block;color:#a88232;font-weight:400}
+.about p{font-family:var(--body);font-weight:400;font-size:var(--text);line-height:1.85;color:var(--plum-soft);margin-bottom:1.2rem}
+.about p.big{font-family:var(--display);font-weight:500;font-style:italic;font-size:1.55rem;line-height:1.45;color:var(--plum);margin-bottom:1.6rem}
+.lotus-divider{display:flex;align-items:center;gap:1rem;margin:2.4rem 0 2rem}
+.lotus-divider::before,.lotus-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(168,130,50,.6))}
+.lotus-divider::after{background:linear-gradient(90deg,rgba(168,130,50,.6),transparent)}
+.lotus-divider i{width:44px;height:30px;background:url(assets/lotus-line.svg) center/contain no-repeat}
+.creds{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem}
+.creds li{font-family:var(--body);font-weight:400;font-size:var(--text-sm);line-height:1.5;color:var(--plum-soft);padding-left:1rem;border-left:1px solid rgba(201,169,110,.45)}
+.creds li:nth-child(odd){padding-left:0;border-left:0}
+.creds b{display:block;font-family:var(--display);font-weight:500;font-size:2rem;line-height:1.1;color:#a88232;margin-bottom:.35rem}
+
+@media(max-width:860px){.about{padding:6rem 0 5rem}.about .wrap{grid-template-columns:1fr;gap:3rem}.about-left{width:min(88%,380px)}}
 
 /* OFFERINGS */
 .offer{background:var(--teal);color:var(--cream)}
@@ -144,38 +188,41 @@ footer a{color:var(--cream)}
 </header>
 
 <main id="top">
-<section class="hero on-dark" style="padding:0">
+<section class="hero" style="padding:0">
   <div class="wrap">
     <div>
       <p class="eyebrow">Minister · Spiritual Coach · Speaker</p>
-      <h1>How to love ourselves <em>in the middle of becoming.</em></h1>
-      <p class="lede">As a minister and former charge nurse, I have spent time with people in moments of joy, uncertainty, and change. I bring that experience to talks about presence, relationships, and the courage to be ourselves.</p>
+      <h1><span class="nw">No Mud, No Lotus:</span> <em>The Journey <span class="nw">Back to Love</span></em></h1>
+      <p class="lede">As a minister and former charge nurse, I have sat with people at their best and at their worst: in moments of joy, fear, loss, and new beginnings. I bring what I have learned to my talks, coaching, and workshops, helping people find their way back to love, especially when life gets muddy.</p>
       <div class="cta">
         <a class="btn btn-rust" href="#offerings">Explore ways to work together</a>
         <a class="btn btn-line" href="#watch">Watch a talk</a>
       </div>
     </div>
     <div class="portrait">
-      <img src="assets/veronica-portrait.jpg" alt="Rev. Veronica Silva smiling in a green jacket, standing in front of a twisted tree" width="1000" height="1500" fetchpriority="high">
+      <span class="bloom" aria-hidden="true"></span>
+      <img class="photo" src="assets/veronica-cutout.webp" alt="Rev. Veronica Silva smiling in a gold jacket, standing in front of a twisted tree" width="1000" height="1306" fetchpriority="high">
     </div>
   </div>
 </section>
-<div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <section class="about" id="about">
   <div class="wrap">
-    <img class="reveal" src="assets/veronica-mustard.jpg" alt="Rev. Veronica Silva in a mustard cardigan holding a sheet of paper while speaking" width="592" height="732" loading="lazy">
+    <div class="about-left reveal"><div class="about-photo"><img class="cut" src="assets/veronica-robe.jpg" alt="Rev. Veronica Silva in a black robe, smiling with her hand on her heart as the congregation applauds" width="1040" height="1080" loading="lazy"></div>
+      <blockquote class="about-quote"><p>&ldquo;What I teach is something I&rsquo;m still practicing myself: how to love ourselves in the middle of becoming.&rdquo;</p><cite>Rev. Veronica Silva</cite></blockquote>
+      <div class="about-photo"><img class="cut" src="assets/veronica-nurse.jpg" alt="Rev. Veronica Silva at work as a charge nurse, in scrubs, a surgical cap and mask" width="1040" height="1080" loading="lazy"></div></div>
     <div class="reveal">
       <p class="eyebrow">About</p>
-      <h2>Spirit, science, and a lot of heart</h2>
+      <h2>Spirit, science, <em>and a lot of heart</em></h2>
       <p class="big">Rev. Veronica Silva is the Senior Minister at Pacific Coast Center for Spiritual Living.</p>
       <p>With a deep commitment to spiritual growth and personal transformation, Rev. Veronica is passionate about exploring the intersections of spirituality, emotional intelligence, and mental liberation. Having navigated the challenges of getting sober in 1996, she is a strong advocate for shadow work and believes that the integration of spiritual and emotional intelligence fosters profound inner freedom, creating space for the Divine to express through and as one's life.</p>
       <p>Rev. Veronica brings over 15 years of experience as a Registered Nurse, including her role as Charge Nurse of a hospital COVID unit during the height of the pandemic from 2020 to 2021. She actively promoted a mindfulness program for the nurses at her hospital to support their wellbeing. In addition to her healthcare career, she successfully operated a beloved yoga studio, FreeSpirit Yoga, in Long Beach, California.</p>
+      <div class="lotus-divider" aria-hidden="true"><i></i></div>
       <ul class="creds">
         <li><b>2007</b>Bachelor of Science in Nursing</li>
         <li><b>2021</b>Master's Degree in Spiritual Consciousness</li>
         <li><b>500 hr</b>Certified yoga instructor since 2005</li>
-        <li><b>15+ years</b>Registered Nurse, including COVID unit Charge Nurse</li>
+        <li><b>15+ yrs</b>Registered Nurse, including COVID unit Charge Nurse</li>
       </ul>
     </div>
   </div>
