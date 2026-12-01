@@ -172,26 +172,89 @@ section{padding:6rem 0}
 .interview .len{display:inline-block;font-family:var(--body);font-size:var(--label);letter-spacing:.18em;text-transform:uppercase;color:#8a6a26}
 @media(max-width:1000px){.interview{grid-template-columns:1fr;max-width:640px;margin:4rem auto 0}}
 
-/* GALLERY */
-.gallery{background:var(--cream)}
-.gallery .head{margin-bottom:2.4rem;max-width:36rem}
-.gallery h2{font-size:clamp(2rem,3.6vw,2.8rem);color:var(--teal);margin-top:.8rem}
-.grid{columns:3 260px;column-gap:1.2rem}
-.grid figure{break-inside:avoid;margin-bottom:1.2rem;border-radius:18px;overflow:hidden;background:var(--teal);position:relative}
-.grid img{width:100%;transition:transform .6s}
-.grid figure:hover img{transform:scale(1.04)}
+/* MINDFULNESS MINUTE */
+.mm{background:linear-gradient(90deg,#f3e6cb 0%,#f8efdc 50%,#f3e6cb 100%);position:relative;overflow:hidden;padding:4.5rem 0;border-top:1px solid rgba(168,130,50,.25);border-bottom:1px solid rgba(168,130,50,.25)}
+.mm::before{content:"";position:absolute;width:560px;height:560px;right:-160px;top:50%;transform:translateY(-50%);background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.5;pointer-events:none}
+.mm .wrap{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;gap:2.6rem;align-items:center}
+.mm .icon{width:96px;height:64px;background:url(assets/lotus-line.svg) center/contain no-repeat}
+.mm .eyebrow{font-family:var(--body);color:#8a6a26;letter-spacing:.28em;font-weight:400}
+.mm h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.1;color:var(--plum);margin:.5rem 0 .7rem}
+.mm h2 em{color:#a88232;font-weight:400}
+.mm p.lead{font-family:var(--body);font-size:var(--text);line-height:1.7;color:var(--plum-soft);max-width:36rem}
+.mm .btn{font-family:var(--body);background:var(--mauve);color:#fff;border-radius:999px;padding:1rem 1.9rem;white-space:nowrap}
+.mm .btn:hover{background:var(--mauve-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(122,92,32,.3)}
+@media(max-width:860px){.mm .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;gap:1.4rem}.mm p.lead{margin:auto}}
+
+.mm-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(40,32,48,.55);backdrop-filter:blur(4px);padding:3vh 3vw}
+.mm-modal.open{display:flex}
+.mm-modal .box{position:relative;width:min(1100px,100%);height:min(86vh,900px);background:var(--ivory);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.mm-modal .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;border-bottom:1px solid rgba(168,130,50,.3);font-family:var(--body);font-size:var(--text-sm);color:var(--plum-soft)}
+.mm-modal .bar a{color:#8a6a26}
+.mm-modal iframe{flex:1;width:100%;border:0;background:#fff}
+.mm-modal .close{border:0;background:var(--mauve);color:#fff;border-radius:999px;width:40px;height:40px;font-size:1.4rem;line-height:1;cursor:pointer}
+.mm-modal .close:hover{background:var(--mauve-dark)}
+/* KIND WORDS */
+.kind{background:linear-gradient(180deg,#f6eee2 0%,var(--ivory) 100%);position:relative;overflow:hidden;padding:7rem 0}
+.kind::before{content:"";position:absolute;width:820px;height:820px;left:-340px;top:-360px;background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.45;pointer-events:none}
+.kind .wrap{position:relative;z-index:1}
+.kind .head{text-align:center;max-width:44rem;margin:0 auto 4rem}
+.kind .eyebrow{font-family:var(--body);color:#8a6a26;letter-spacing:.28em;font-weight:400;display:inline-flex;align-items:center;gap:.7rem}
+.kind .eyebrow::before{content:"";width:34px;height:23px;background:url(assets/lotus-line.svg) center/contain no-repeat}
+.kind h2{font-family:var(--display);font-weight:500;font-size:clamp(2.3rem,4.2vw,3.4rem);line-height:1.1;color:var(--plum);margin-top:.9rem}
+.kind h2 em{color:#a88232;font-weight:400}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem}
+.quotes figure{text-align:center;padding:0 .5rem;position:relative}
+.quotes figure::before{content:"\201C";display:block;font-family:var(--display);font-size:5rem;line-height:.6;color:#c9a96e;margin-bottom:.8rem}
+.quotes blockquote{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.5rem;line-height:1.5;color:var(--plum)}
+.quotes figcaption{margin-top:1.4rem;font-family:var(--body);font-size:var(--label);letter-spacing:.2em;text-transform:uppercase;color:#8a6a26}
+.quotes figcaption span{display:block;margin-top:.35rem;letter-spacing:.06em;text-transform:none;font-size:var(--text-sm);color:var(--plum-soft)}
+.quotes .placeholder blockquote{color:#9a8f9f}
+.quotes figure+figure::after{content:"";position:absolute;left:-1.75rem;top:15%;bottom:15%;width:1px;background:linear-gradient(transparent,rgba(168,130,50,.45),transparent)}
+@media(max-width:900px){.quotes{grid-template-columns:1fr;gap:3rem;max-width:560px;margin:auto}.quotes figure+figure::after{display:none}}
 
 /* CONNECT */
-.connect{background:var(--rust);color:var(--cream);text-align:center;position:relative;overflow:hidden}
-.connect .wrap{max-width:46rem}
-.connect img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 25%;margin:0 auto 1.8rem;border:4px solid var(--tan)}
-.connect h2{font-size:clamp(2rem,3.8vw,3rem);margin-bottom:1.1rem}
-.connect p{color:#f2dfc8;font-size:1.12rem;margin-bottom:2rem}
-.btn-cream{background:var(--cream);color:var(--teal)}
-.btn-cream:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.connect{background:radial-gradient(ellipse 70% 80% at 50% 40%,#fbf3e2 0%,var(--ivory) 70%);text-align:center;position:relative;overflow:hidden;padding:8rem 0 7.5rem}
+.connect::before{content:"";position:absolute;width:1100px;height:1100px;left:50%;top:50%;transform:translate(-50%,-48%);background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.38;pointer-events:none}
+.connect .wrap{max-width:46rem;position:relative;z-index:1}
+.connect .avatar{width:150px;height:150px;margin:0 auto 2rem;border-radius:50%;padding:6px;background:linear-gradient(135deg,#e2c788,#a88232);box-shadow:0 16px 34px rgba(63,53,73,.16)}
+.connect .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--ivory)}
+.connect .eyebrow{font-family:var(--body);color:#8a6a26;letter-spacing:.28em;font-weight:400;display:inline-flex;align-items:center;gap:.7rem}
+.connect .eyebrow::before{content:"";width:34px;height:23px;background:url(assets/lotus-line.svg) center/contain no-repeat}
+.connect h2{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.1;color:var(--plum);margin:.9rem 0 1.2rem}
+.connect h2 em{color:#a88232;font-weight:400}
+.connect p{font-family:var(--body);font-size:var(--text);line-height:1.8;color:var(--plum-soft);margin-bottom:2.2rem}
+.connect .btn{font-family:var(--body);background:var(--mauve);color:#fff;border-radius:999px;padding:1rem 2rem}
+.connect .btn:hover{background:var(--mauve-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(122,92,32,.3)}
 
-footer{background:var(--teal-deep);color:var(--tan);padding:2.4rem 0;font-size:.9rem;text-align:center}
-footer a{color:var(--cream)}
+.connect .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.connect .btn-line2{display:inline-block;text-decoration:none;font-size:1rem;font-weight:500;transition:transform .2s,background .2s;font-family:var(--body);border:1.5px solid #a88232;color:#8a6a26;border-radius:999px;padding:1rem 2rem;background:rgba(255,255,255,.6)}
+.connect .btn-line2:hover{background:#fff;transform:translateY(-2px)}
+.cf-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(40,32,48,.55);backdrop-filter:blur(4px);padding:3vh 4vw;overflow:auto}
+.cf-modal.open{display:flex}
+.cf-box{position:relative;overflow:hidden;width:min(620px,100%);background:var(--ivory);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:2.8rem 2.6rem 2.4rem;text-align:left;margin:auto}
+.cf-box::before{content:"";position:absolute;width:420px;height:420px;right:-170px;top:-170px;background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.45;pointer-events:none}
+.cf-box>*{position:relative}
+.cf-box .eyebrow{font-family:var(--body);color:#8a6a26;letter-spacing:.28em;font-weight:400}
+.cf-box .close{position:absolute;top:1rem;right:1rem;border:0;background:var(--mauve);color:#fff;border-radius:999px;width:40px;height:40px;font-size:1.4rem;line-height:1;cursor:pointer;z-index:2}
+.cf-box h3{font-family:var(--display);font-weight:500;font-size:2.2rem;line-height:1.1;color:var(--plum);margin:.4rem 0 .5rem}
+.cf-box h3 em{color:#a88232;font-weight:400}
+.cf-box .sub{font-family:var(--body);font-size:var(--text-sm);color:var(--plum-soft);margin-bottom:1.6rem}
+.cf-box label{display:block;font-family:var(--body);font-size:var(--text-sm);font-weight:500;color:var(--plum);margin:1rem 0 .4rem}
+.cf-box input[type=text],.cf-box input[type=email],.cf-box select,.cf-box textarea{width:100%;font:inherit;font-family:var(--body);font-size:var(--text-sm);color:var(--plum);background:#fff;border:1.5px solid rgba(168,130,50,.35);border-radius:12px;padding:.8rem 1rem}
+.cf-box textarea{min-height:120px;resize:vertical}
+.cf-box input:focus,.cf-box select:focus,.cf-box textarea:focus{outline:none;border-color:#a88232;box-shadow:0 0 0 3px rgba(201,169,110,.25)}
+.cf-box .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;color:var(--plum-soft);margin-top:1.2rem}
+.cf-box .check input{margin-top:.35rem;accent-color:#94712a;width:18px;height:18px}
+.cf-box .send{margin-top:1.6rem;width:100%;font-family:var(--body);font-size:1rem;background:var(--mauve);color:#fff;border:0;border-radius:999px;padding:1rem 2rem;cursor:pointer}
+.cf-box .send:hover{background:var(--mauve-dark)}
+.cf-box .msg{display:none;margin-top:1rem;font-family:var(--body);font-size:var(--text-sm);color:#8a6a26;text-align:center}
+.cf-box .hp{position:absolute;left:-9999px}
+
+footer{background:#efe4d2;color:var(--plum-soft);padding:2.6rem 0;font-family:var(--body);font-size:var(--text-sm);text-align:center;border-top:1px solid rgba(168,130,50,.3)}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem 1.6rem;margin-bottom:.9rem}
+footer a{color:#8a6a26;text-decoration:none;border-bottom:1px solid rgba(138,106,38,.35)}
+footer a:hover{color:var(--plum);border-color:var(--plum)}
+footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background:url(assets/lotus-line.svg) center/contain no-repeat}
 
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
@@ -209,7 +272,7 @@ footer a{color:var(--cream)}
       <a href="#about">About</a>
       <a href="#offerings">Offerings</a>
       <a href="#watch">Watch</a>
-      <a href="#gallery">Gallery</a>
+      <a href="#kind-words">Kind Words</a>
       <a class="pill" href="#connect">Connect</a>
     </nav>
   </div>
@@ -343,37 +406,64 @@ footer a{color:var(--cream)}
   </div>
 </section>
 
-<section class="gallery" id="gallery">
+<section class="mm" id="mindfulness-minute" aria-label="Mindfulness Minute">
+  <div class="wrap reveal">
+    <div class="icon" aria-hidden="true"></div>
+    <div>
+      <p class="eyebrow">Mindfulness Minute</p>
+      <h2>It only takes <em>a minute</em></h2>
+      <p class="lead">Short, simple mindfulness practices for easing stress and coming back to yourself, one minute at a time.</p>
+    </div>
+    <a class="btn" id="mm-open" href="https://mindfulnessminute.net" target="_blank" rel="noopener">Visit Mindfulness Minute &rarr;</a>
+  </div>
+</section>
+
+<section class="kind" id="kind-words">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">Gallery</p>
-      <h2>Moments from the stage and beyond</h2>
+      <p class="eyebrow">Kind words</p>
+      <h2>What people <em>are saying</em></h2>
     </div>
-    <div class="grid">
-      <figure class="reveal"><img src="assets/speaking-gold.jpg" alt="Rev. Veronica speaking from a lectern in a golden yellow blouse" width="1200" height="1100" loading="lazy"></figure>
-      <figure class="reveal"><img src="assets/veronica-headshot.jpg" alt="Portrait of Rev. Veronica Silva wearing plum glasses and smiling" width="800" height="1206" loading="lazy"></figure>
-      <figure class="reveal"><img src="assets/sound-bowls.jpg" alt="Rev. Veronica standing before colorful crystal singing bowls and a candle during a service" width="1200" height="916" loading="lazy"></figure>
-      <figure class="reveal"><img src="assets/playful-glasses.jpg" alt="Rev. Veronica with arms wide, wearing two pairs of sunglasses during a talk" width="1200" height="780" loading="lazy"></figure>
-      <figure class="reveal"><img src="assets/veronica-peach.jpg" alt="Rev. Veronica smiling in a coral top and patterned scarf in front of green plants" width="800" height="1263" loading="lazy"></figure>
-      <figure class="reveal"><img src="assets/viewfinder.jpg" alt="Rev. Veronica looking through a red retro viewfinder toy while speaking" width="1200" height="888" loading="lazy"></figure>
+    <div class="quotes">
+      <!-- PLACEHOLDERS: replace with real testimonials (with permission) before publishing -->
+      <figure class="reveal placeholder">
+        <blockquote>[Testimonial from a coaching client goes here: two or three sentences in their own words.]</blockquote>
+        <figcaption>[First name]<span>[Coaching client]</span></figcaption>
+      </figure>
+      <figure class="reveal placeholder">
+        <blockquote>[Testimonial from a workshop participant goes here: two or three sentences in their own words.]</blockquote>
+        <figcaption>[First name]<span>[Workshop participant]</span></figcaption>
+      </figure>
+      <figure class="reveal placeholder">
+        <blockquote>[Testimonial from someone who heard a talk goes here: two or three sentences in their own words.]</blockquote>
+        <figcaption>[First name]<span>[Congregant or event host]</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="connect on-dark" id="connect">
+<section class="connect" id="connect">
   <div class="wrap reveal">
-    <img src="assets/veronica-headshot.jpg" alt="Rev. Veronica Silva" width="132" height="132" loading="lazy">
-    <p class="eyebrow" style="color:var(--tan)">Connect</p>
-    <h2>Let's start a conversation</h2>
-    <p>Whether you are curious about a workshop for your community, a coaching conversation, or inviting Rev. Veronica to speak, the best place to begin is Pacific Coast Center for Spiritual Living.</p>
-    <a class="btn btn-cream" href="https://www.pacificcsl.org" target="_blank" rel="noopener">Visit pacificcsl.org</a>
+    <div class="avatar"><img src="assets/veronica-about.jpg" alt="Rev. Veronica Silva" width="150" height="150" loading="lazy"></div>
+    <p class="eyebrow">Connect</p>
+    <h2>Let&rsquo;s start <em>a conversation</em></h2>
+    <p>Whether you are curious about a workshop for your community, a coaching conversation, or inviting Rev. Veronica to speak, she would love to hear from you.</p>
+    <div class="actions">
+      <a class="btn" id="cf-open" href="#contact">Email Rev. Veronica</a>
+      <a class="btn-line2" href="https://www.pacificcsl.org" target="_blank" rel="noopener">Visit Pacific Coast CSL</a>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>© <span id="yr">2026</span> Rev. Veronica Silva · Senior Minister, <a href="https://www.pacificcsl.org" target="_blank" rel="noopener">Pacific Coast Center for Spiritual Living</a></p>
+    <span class="lotus" aria-hidden="true"></span>
+    <div class="links">
+      <a href="https://www.pacificcsl.org" target="_blank" rel="noopener">Pacific Coast Center for Spiritual Living</a>
+      <a href="https://mindfulnessminute.net" target="_blank" rel="noopener">Mindfulness Minute</a>
+    </div>
+    <p>&copy; <span id="yr">2026</span> Rev. Veronica Silva &middot; Senior Minister, Pacific Coast Center for Spiritual Living</p>
   </div>
 </footer>
 
@@ -384,6 +474,75 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+<div class="mm-modal" id="mm-modal" role="dialog" aria-modal="true" aria-label="Mindfulness Minute website">
+  <div class="box">
+    <div class="bar">
+      <span>Mindfulness Minute &middot; <a href="https://mindfulnessminute.net" target="_blank" rel="noopener">open in a new tab</a></span>
+      <button class="close" id="mm-close" aria-label="Close and return">&times;</button>
+    </div>
+    <iframe id="mm-frame" title="Mindfulness Minute" loading="lazy"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  var open=document.getElementById('mm-open'),m=document.getElementById('mm-modal'),f=document.getElementById('mm-frame'),c=document.getElementById('mm-close');
+  if(!open||!m)return;
+  function show(e){ if(window.innerWidth<700) return; e.preventDefault(); if(!f.src) f.src='https://mindfulnessminute.net'; m.classList.add('open'); document.body.style.overflow='hidden'; c.focus(); }
+  function hide(){ m.classList.remove('open'); document.body.style.overflow=''; open.focus(); }
+  open.addEventListener('click',show); c.addEventListener('click',hide);
+  m.addEventListener('click',function(e){ if(e.target===m) hide(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.classList.contains('open')) hide(); });
+})();
+</script>
+
+<div class="cf-modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="cf-title">
+  <div class="cf-box">
+    <button class="close" id="cf-close" aria-label="Close">&times;</button>
+    <p class="eyebrow">Contact</p>
+    <h3 id="cf-title">Send <em>a note</em></h3>
+    <p class="sub">Rev. Veronica will get back to you personally.</p>
+    <!-- Contact form via Formspree -->
+    <form id="cf-form" action="https://formspree.io/f/xkjrleqy" method="POST">
+      <label for="cf-name">Your name</label>
+      <input type="text" id="cf-name" name="name" autocomplete="name" required>
+      <label for="cf-email">Your email</label>
+      <input type="email" id="cf-email" name="email" autocomplete="email" required>
+      <label for="cf-topic">I&rsquo;m interested in</label>
+      <select id="cf-topic" name="interest">
+        <option>Spiritual coaching</option>
+        <option>A workshop for my group</option>
+        <option>Inviting Rev. Veronica to speak</option>
+        <option>Something else</option>
+      </select>
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" required></textarea>
+      <label class="check"><input type="checkbox" name="newsletter" value="yes"> Yes, add me to Rev. Veronica&rsquo;s email list for reflections and upcoming events.</label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New message from your website">
+      <button class="send" type="submit">Send message</button>
+      <p class="msg" id="cf-msg" role="status"></p>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('contact'),o=document.getElementById('cf-open'),c=document.getElementById('cf-close'),f=document.getElementById('cf-form'),msg=document.getElementById('cf-msg');
+  function show(e){e.preventDefault();m.classList.add('open');document.body.style.overflow='hidden';document.getElementById('cf-name').focus();}
+  function hide(){m.classList.remove('open');document.body.style.overflow='';o.focus();}
+  o.addEventListener('click',show);c.addEventListener('click',hide);
+  m.addEventListener('click',function(e){if(e.target===m)hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))hide();});
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.style.display='block';
+    if(f.action.indexOf('YOUR_FORM_ID')>-1){msg.textContent='The contact form is not connected yet.';return;}
+    msg.textContent='Sending\u2026';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){if(r.ok){f.reset();msg.textContent='Thank you! Your message is on its way.';}else{msg.textContent='Something went wrong. Please try again.';}})
+      .catch(function(){msg.textContent='Something went wrong. Please try again.';});
+  });
 })();
 </script>
 </body>
