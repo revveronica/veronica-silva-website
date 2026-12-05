@@ -313,6 +313,22 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 .series a{font-family:var(--body);font-size:var(--text-sm);color:#8a6a26;text-decoration:none;border:1px solid rgba(168,130,50,.45);border-radius:999px;padding:.7rem 1.4rem}
 .series a:hover{background:#f6ead2}
 @media(max-width:820px){.posts .grid{grid-template-columns:1fr}.art-img img{aspect-ratio:4/3}}
+/* mobile menu (three lines) */
+.menu-btn{flex:none;display:none;background:none;border:0;width:44px;height:44px;padding:11px 10px;margin-right:-10px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
+.menu-btn span{display:block;height:2px;width:100%;background:var(--plum);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.menu-btn:focus-visible{outline:2px solid var(--mauve);outline-offset:2px;border-radius:8px}
+@media(max-width:760px){
+  .menu-btn{display:flex}
+  .nav nav{gap:0}
+  .nav nav a.pill{display:none}
+  header.nav.open{background:rgba(251,248,244,.98)}
+  header.nav.open nav{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;background:#fbf8f4;padding:.4rem 6vw 1.6rem;border-bottom:1px solid rgba(168,130,50,.25);box-shadow:0 18px 30px rgba(63,53,73,.10)}
+  header.nav.open nav a:not(.pill){display:block;padding:1rem .2rem;font-size:1.15rem;color:var(--plum);border-bottom:1px solid rgba(168,130,50,.15)}
+  header.nav.open nav a.pill{display:block;margin-top:1.2rem;text-align:center;padding:.9rem 1.35rem;font-size:1.05rem}
+  header.nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.nav.open .menu-btn span:nth-child(2){opacity:0}
+  header.nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
 </style>
 </head>
 <body>
@@ -320,13 +336,14 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/">Rev. Veronica Silva</a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" id="site-nav">
       <a href="/#about">About</a>
       <a href="/#offerings">Offerings</a>
       <a href="/#watch">Watch</a>
       <!--BLOG-LINK--><a href="/blog.html">Blog</a><!--/BLOG-LINK-->
       <a class="pill" href="/#connect">Connect</a>
     </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="top" class="blogp">
@@ -373,6 +390,15 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+(function(){var h=document.querySelector('header.nav'),b=h&&h.querySelector('.menu-btn');if(!b)return;
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target))set(false)});
+})();
 </script>
 </body>
 </html>

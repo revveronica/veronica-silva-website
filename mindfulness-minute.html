@@ -302,6 +302,22 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 .mmp-quote cite{display:block;margin-top:.9rem;font-family:var(--body);font-style:normal;font-size:var(--label);letter-spacing:.18em;text-transform:uppercase;color:#8a6a26}
 @media(max-width:600px){.mmp-video .yt-cover .play{width:52px;height:52px;top:84%;left:14%}.mmp-video .yt-cover .play::after{left:20px;top:14px;border-left-width:18px;border-top-width:12px;border-bottom-width:12px}}
 @media(max-width:900px){.mmp-practice .wrap,.docs{grid-template-columns:1fr}.mmp-practice .wrap{max-width:640px}.mmp-hero .back{position:static;display:inline-block;margin-bottom:1.5rem}}
+/* mobile menu (three lines) */
+.menu-btn{flex:none;display:none;background:none;border:0;width:44px;height:44px;padding:11px 10px;margin-right:-10px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
+.menu-btn span{display:block;height:2px;width:100%;background:var(--plum);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.menu-btn:focus-visible{outline:2px solid var(--mauve);outline-offset:2px;border-radius:8px}
+@media(max-width:760px){
+  .menu-btn{display:flex}
+  .nav nav{gap:0}
+  .nav nav a.pill{display:none}
+  header.nav.open{background:rgba(251,248,244,.98)}
+  header.nav.open nav{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;background:#fbf8f4;padding:.4rem 6vw 1.6rem;border-bottom:1px solid rgba(168,130,50,.25);box-shadow:0 18px 30px rgba(63,53,73,.10)}
+  header.nav.open nav a:not(.pill){display:block;padding:1rem .2rem;font-size:1.15rem;color:var(--plum);border-bottom:1px solid rgba(168,130,50,.15)}
+  header.nav.open nav a.pill{display:block;margin-top:1.2rem;text-align:center;padding:.9rem 1.35rem;font-size:1.05rem}
+  header.nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.nav.open .menu-btn span:nth-child(2){opacity:0}
+  header.nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
 </style>
 </head>
 <body>
@@ -310,13 +326,14 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html">Rev. Veronica Silva</a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" id="site-nav">
       <a href="index.html#about">About</a>
       <a href="index.html#offerings">Offerings</a>
       <a href="index.html#watch">Watch</a>
       <!--BLOG-LINK--><a href="/blog.html">Blog</a><!--/BLOG-LINK-->
       <a class="pill" href="index.html#connect">Connect</a>
     </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -408,6 +425,15 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   els.forEach(function(e){io.observe(e)});
 })();
 (function(){var b=document.getElementById('yt-mm');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1';f.title=b.dataset.title;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;b.replaceWith(f);});})();
+</script>
+<script>
+(function(){var h=document.querySelector('header.nav'),b=h&&h.querySelector('.menu-btn');if(!b)return;
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target))set(false)});
+})();
 </script>
 </body>
 </html>

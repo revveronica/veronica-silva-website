@@ -143,6 +143,7 @@ section{padding:6rem 0}
 @media(max-width:960px){.cards{grid-template-columns:1fr;gap:4rem;max-width:560px;margin:auto}.cards .lotus-quote{grid-column:auto;margin-top:0}}
 .lotus-quote{margin:0;text-align:center}
 .cards .lotus-quote{grid-column:2/4;align-self:start;margin-top:-5rem;padding:0 1rem}
+@media(max-width:960px){.cards .lotus-quote{grid-column:auto;margin-top:0;padding:0 .5rem}}
 .lotus-quote::before{content:"";display:block;width:52px;height:35px;margin:0 auto 1.3rem;background:url(assets/lotus-line.svg) center/contain no-repeat}
 .lotus-quote p{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.4;color:#8a6a26;margin:0}
 .lotus-quote cite{display:block;margin-top:1rem;font-family:var(--body);font-style:normal;font-size:var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--plum-soft)}
@@ -267,6 +268,22 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 .inline-link{color:#8a6a26;text-decoration:underline;text-decoration-color:rgba(168,130,50,.5);text-underline-offset:3px;transition:color .2s}
 .inline-link:hover{color:var(--mauve-dark);text-decoration-color:currentColor}
+/* mobile menu (three lines) */
+.menu-btn{flex:none;display:none;background:none;border:0;width:44px;height:44px;padding:11px 10px;margin-right:-10px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
+.menu-btn span{display:block;height:2px;width:100%;background:var(--plum);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.menu-btn:focus-visible{outline:2px solid var(--mauve);outline-offset:2px;border-radius:8px}
+@media(max-width:760px){
+  .menu-btn{display:flex}
+  .nav nav{gap:0}
+  .nav nav a.pill{display:none}
+  header.nav.open{background:rgba(251,248,244,.98)}
+  header.nav.open nav{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;background:#fbf8f4;padding:.4rem 6vw 1.6rem;border-bottom:1px solid rgba(168,130,50,.25);box-shadow:0 18px 30px rgba(63,53,73,.10)}
+  header.nav.open nav a:not(.pill){display:block;padding:1rem .2rem;font-size:1.15rem;color:var(--plum);border-bottom:1px solid rgba(168,130,50,.15)}
+  header.nav.open nav a.pill{display:block;margin-top:1.2rem;text-align:center;padding:.9rem 1.35rem;font-size:1.05rem}
+  header.nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.nav.open .menu-btn span:nth-child(2){opacity:0}
+  header.nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
 </style>
 </head>
 <body>
@@ -275,7 +292,7 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Rev. Veronica Silva</a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" id="site-nav">
       <a href="#about">About</a>
       <a href="#offerings">Offerings</a>
       <a href="#watch">Watch</a>
@@ -283,6 +300,7 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
       <!--BLOG-LINK--><a href="/blog.html">Blog</a><!--/BLOG-LINK-->
       <a class="pill" href="#connect">Connect</a>
     </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -539,6 +557,15 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <script>
 (function(){var b=document.getElementById('yt-cover');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1';f.title='Conversations with the Rev';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;b.replaceWith(f);});})();
+</script>
+<script>
+(function(){var h=document.querySelector('header.nav'),b=h&&h.querySelector('.menu-btn');if(!b)return;
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target))set(false)});
+})();
 </script>
 </body>
 </html>
