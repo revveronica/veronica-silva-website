@@ -170,6 +170,22 @@ def turn_on_blog_links(dest_root):
             open(f, "w", encoding="utf-8").write(t)
 
 
+def update_latest_link(dest_root, slug, title):
+    """Point the home page's "Latest blog post" button at the newest post."""
+    path = os.path.join(dest_root, "index.html")
+    if not os.path.exists(path):
+        return
+    short = html.escape(title.split(":")[0].strip() or title)
+    link = (f'<!--LATEST-POST--><a class="latest" href="/blog/{slug}.html">'
+            '<span class="lotus-ico" aria-hidden="true"></span>'
+            f'<span>Latest blog post: <em>{short}</em></span>'
+            '<span class="arr" aria-hidden="true">&rarr;</span></a><!--/LATEST-POST-->')
+    s = open(path, encoding="utf-8").read()
+    t = re.sub(r"<!--LATEST-POST-->.*?<!--/LATEST-POST-->", lambda m: link, s, flags=re.S)
+    if t != s:
+        open(path, "w", encoding="utf-8").write(t)
+
+
 def is_release_time(now):
     return now.weekday() == RELEASE_WEEKDAY and now.hour >= RELEASE_HOUR
 
@@ -244,6 +260,7 @@ def main():
     open(bpath, "w", encoding="utf-8").write(b)
 
     turn_on_blog_links(dest)
+    update_latest_link(dest, slug, title)
 
     if dry:
         print(f"DRY RUN: would publish '{title}' as /blog/{slug} ({minutes} min read, cover {cover}).")
