@@ -105,6 +105,10 @@ def shape_body(body, fallback_title):
     if m:
         title = text_of(m.group(1)) or fallback_title
         body = body[m.end():]
+    # If the same title also appears as the first heading, don't show it twice
+    m = re.match(r"\s*<h[12][^>]*>(.*?)</h[12]>", body, re.S)
+    if m and text_of(m.group(1)).lower() == title.lower():
+        body = body[m.end():]
     # Headings inside the post: Heading 1 -> section heading, Heading 2 -> sub-heading
     body = re.sub(r"<(/?)h2([^>]*)>", r"<\1h3\2>", body)
     body = re.sub(r"<(/?)h1([^>]*)>", r"<\1h2\2>", body)
