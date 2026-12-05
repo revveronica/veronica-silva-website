@@ -1,0 +1,58 @@
+name: One-time Sunday release (Dec 6, 2026)
+
+# Publishes the next post in blog-queue on Sunday, December 6, 2026 at 7:00 am Pacific.
+# Checks three times that morning in case GitHub runs late; publishes only once.
+# Safe to delete after December 6.
+on:
+  schedule:
+    - cron: "5 15 6 12 *"
+    - cron: "25 15 6 12 *"
+    - cron: "50 15 6 12 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-blog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Only on Sunday, Dec 6, 2026, and only once
+        id: check
+        run: |
+          today=$(TZ=America/Los_Angeles date +%F)
+          if [ "$today" = "2026-12-06" ] && [ ! -f blog/self-as-love.html ]; then
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing to do (date $today, or already published)."
+          fi
+
+      - name: Install tools
+        if: steps.check.outputs.go == 'yes'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc
+          pip install --quiet pillow pillow-heif
+
+      - name: Publish next post
+        id: pub
+        if: steps.check.outputs.go == 'yes'
+        run: python3 tools/publish_next.py --force
+
+      - name: Save to the website
+        if: steps.check.outputs.go == 'yes'
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Blog publisher"
+            git config user.email "actions@users.noreply.github.com"
+            git add -A
+            git commit -m "Publish blog post: ${{ steps.pub.outputs.title }}"
+            git push
+          fi
