@@ -83,6 +83,12 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(251,248,244,.82);bac
 .hero .btn-line{border:1.5px solid rgba(63,53,73,.35);color:var(--plum)}
 .hero .btn-line:hover{background:rgba(255,255,255,.55)}
 .hero .btn:focus-visible{outline-color:var(--mauve)}
+.hero .latest{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.3rem;padding:.55rem 1.15rem .55rem .85rem;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(168,130,50,.38);font-family:var(--body);font-size:var(--text-sm);color:var(--plum);text-decoration:none;letter-spacing:.02em;transition:background .2s,border-color .2s,transform .2s}
+.hero .latest:hover{background:#fff;border-color:rgba(168,130,50,.7);transform:translateY(-1px)}
+.hero .latest:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.hero .latest em{color:#8a6a26;font-style:italic}
+.hero .latest .lotus-ico{width:26px;height:18px;flex:none;background:url(assets/lotus-line.svg) center/contain no-repeat}
+.hero .latest .arr{color:#8a6a26}
 .portrait{position:relative;justify-self:center;align-self:end;width:min(100%,440px);aspect-ratio:1000/1306;margin-bottom:-7.5rem}
 .portrait .bloom{position:absolute;z-index:0;width:380%;aspect-ratio:1;left:50%;top:42%;transform:translate(-50%,-50%);background:url(assets/lotus-top.svg) center/contain no-repeat;pointer-events:none}
 .portrait::before{content:"";position:absolute;z-index:1;left:-5%;right:-5%;top:0;height:75%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,228,.95),rgba(201,169,110,.18) 55%,transparent 72%);filter:blur(18px)}
@@ -315,6 +321,7 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
         <a class="btn btn-rust" href="#offerings">Explore ways to work together</a>
         <a class="btn btn-line" href="#watch">Watch a talk</a>
       </div>
+      <!--LATEST-POST--><a class="latest" href="/blog/love-of-self.html"><span class="lotus-ico" aria-hidden="true"></span><span>Latest blog post: <em>Love of Self</em></span><span class="arr" aria-hidden="true">&rarr;</span></a><!--/LATEST-POST-->
     </div>
     <div class="portrait">
       <span class="bloom" aria-hidden="true"></span>
