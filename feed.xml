@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Reflections on the journey | Rev. Veronica Silva</title>
+  <link>https://veronicasilva.org/blog</link>
+  <atom:link href="https://veronicasilva.org/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Stories, teachings and simple practices from Rev. Veronica Silva's talks, for finding your way back to love.</description>
+  <language>en-us</language>
+  <item>
+    <title>Love of Self: The Foundation We Keep Forgetting</title>
+    <link>https://veronicasilva.org/blog/love-of-self</link>
+    <guid isPermaLink="true">https://veronicasilva.org/blog/love-of-self</guid>
+    <pubDate>Fri, 04 Dec 2026 07:00:00 -0800</pubDate>
+    <description>The holidays have a way of bringing out both the best and the rest of us. We gather with friends and family. There is food and laughter and so much love. And if we’re…</description>
+    <enclosure url="https://veronicasilva.org/assets/blog/love-of-self.jpg" type="image/jpeg" length="0"/>
+  </item>
+</channel>
+</rss>

@@ -274,6 +274,27 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 .inline-link{color:#8a6a26;text-decoration:underline;text-decoration-color:rgba(168,130,50,.5);text-underline-offset:3px;transition:color .2s}
 .inline-link:hover{color:var(--mauve-dark);text-decoration-color:currentColor}
+/* From the blog (home page) */
+.blogfeat{padding:5.5rem 0 5rem;position:relative}
+.blogfeat .eyebrow{font-family:var(--body);color:#8a6a26;letter-spacing:.28em;font-weight:400}
+.blogfeat .bf-head{text-align:center;margin-bottom:2.6rem}
+.blogfeat .bf-head h2{font-family:var(--display);font-weight:500;font-size:clamp(2.3rem,4vw,3.2rem);line-height:1.1;color:var(--plum);margin:.5rem 0 0}
+.blogfeat .bf-head h2 em{color:#a88232;font-weight:400}
+.bf-card{display:grid;grid-template-columns:1.15fr 1fr;max-width:62rem;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 20px 44px rgba(63,53,73,.12);transition:transform .25s,box-shadow .25s}
+.bf-card:hover{transform:translateY(-4px);box-shadow:0 28px 54px rgba(63,53,73,.16)}
+.bf-img{display:block;background:#f6ead2}
+.bf-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;aspect-ratio:16/9}
+.bf-body{display:flex;flex-direction:column;justify-content:center;padding:2.2rem 2.4rem}
+.bf-label{font-family:var(--body);font-size:var(--label);letter-spacing:.22em;text-transform:uppercase;color:#8a6a26}
+.bf-meta{font-family:var(--body);font-size:var(--label);color:var(--plum-soft);margin-top:.4rem;letter-spacing:.04em}
+.bf-body h3{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.15;color:var(--plum);margin:.8rem 0 .8rem}
+.bf-body h3 em{color:#a88232;font-weight:400}
+.bf-body p{font-family:var(--body);font-size:var(--text-sm);line-height:1.75;color:var(--plum-soft);margin:0}
+.bf-more{margin-top:1.2rem;font-family:var(--body);font-size:var(--text-sm);font-weight:500;color:#8a6a26}
+.bf-actions{text-align:center;margin-top:2.4rem}
+.bf-all{font-family:var(--body);border-radius:999px;padding:1rem 2rem;background:var(--mauve);color:#fff;letter-spacing:.03em}
+.bf-all:hover{background:var(--mauve-dark);box-shadow:0 10px 24px rgba(122,92,32,.3)}
+@media(max-width:820px){.bf-card{grid-template-columns:1fr;max-width:560px}.bf-img img{height:auto;aspect-ratio:auto;object-fit:contain}.bf-body{padding:1.6rem 1.6rem 1.9rem}}
 /* mobile menu (three lines) */
 .menu-btn{flex:none;display:none;background:none;border:0;width:44px;height:44px;padding:11px 10px;margin-right:-10px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent}
 .menu-btn span{display:block;height:2px;width:100%;background:var(--plum);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
@@ -451,6 +472,30 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
       <p class="lead">Short, simple mindfulness practices for easing stress and coming back to yourself, one minute at a time.</p>
     </div>
     <a class="btn" id="mm-open" href="mindfulness-minute.html">Explore the Mindfulness Minute &rarr;</a>
+  </div>
+</section>
+
+<section class="blogfeat" id="from-the-blog" aria-label="From the blog">
+  <div class="wrap">
+    <div class="bf-head reveal">
+      <p class="eyebrow">From the blog</p>
+      <h2>Reflections <em>on the journey</em></h2>
+    </div>
+    <div class="reveal">
+      <!--LATEST-FEATURE--><a class="bf-card" href="/blog/love-of-self.html">
+        <span class="bf-img"><img src="/assets/blog/love-of-self.jpg" alt="Love of Self: The Foundation We Keep Forgetting" loading="lazy"></span>
+        <span class="bf-body">
+          <span class="bf-label">Latest reflection</span>
+          <span class="bf-meta">December 4, 2026 &middot; 6 min read</span>
+          <h3>Love of Self: <em>The Foundation We Keep Forgetting</em></h3>
+          <p>The holidays have a way of bringing out both the best and the rest of us. We gather with friends and family. There is food and laughter and so much love. And if we’re…</p>
+          <span class="bf-more">Read the reflection &rarr;</span>
+        </span>
+      </a><!--/LATEST-FEATURE-->
+    </div>
+    <div class="bf-actions reveal">
+      <a class="btn bf-all" href="/blog.html">See all reflections</a>
+    </div>
   </div>
 </section>
 

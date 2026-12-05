@@ -267,7 +267,7 @@ footer .lotus{display:block;width:40px;height:27px;margin:0 auto 1rem;background
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 /* ===== Mindfulness Minute page ===== */
 .mmp-hero{position:relative;overflow:hidden;padding:5rem 0 4.5rem;text-align:center;background:linear-gradient(180deg,#f8efdc 0%,var(--ivory) 100%)}
-.mmp-hero::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-330px;transform:translateX(-50%);background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.35;pointer-events:none}
+.mmp-hero::before{content:"";position:absolute;width:min(900px,190vw);aspect-ratio:1;height:auto;left:50%;top:50%;transform:translate(-50%,-50%);background:url(assets/lotus-top.svg) center/contain no-repeat;opacity:.35;pointer-events:none}
 .mmp-hero .wrap{position:relative;z-index:1;max-width:46rem}
 .mmp-hero .back{position:absolute;left:0;top:-2.6rem;font-family:var(--body);font-size:var(--text-sm);color:#8a6a26;text-decoration:none}
 .mmp-hero .back:hover{text-decoration:underline}
