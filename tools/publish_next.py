@@ -190,6 +190,70 @@ def update_latest_link(dest_root, slug, title):
         open(path, "w", encoding="utf-8").write(t)
 
 
+def update_home_feature(dest_root, slug, cover, alt, meta, title, desc):
+    """Show the newest post in the home page's "From the blog" section."""
+    path = os.path.join(dest_root, "index.html")
+    if not os.path.exists(path):
+        return
+    block = (f'<!--LATEST-FEATURE--><a class="bf-card" href="/blog/{slug}.html">\n'
+             f'        <span class="bf-img"><img src="{cover}" alt="{alt}" loading="lazy"></span>\n'
+             '        <span class="bf-body">\n'
+             '          <span class="bf-label">Latest reflection</span>\n'
+             f'          <span class="bf-meta">{meta}</span>\n'
+             f'          <h3>{title_html(title)}</h3>\n'
+             f'          <p>{html.escape(desc)}</p>\n'
+             '          <span class="bf-more">Read the reflection &rarr;</span>\n'
+             '        </span>\n'
+             '      </a><!--/LATEST-FEATURE-->')
+    s = open(path, encoding="utf-8").read()
+    t = re.sub(r"<!--LATEST-FEATURE-->.*?<!--/LATEST-FEATURE-->", lambda m: block, s, flags=re.S)
+    if t != s:
+        open(path, "w", encoding="utf-8").write(t)
+
+
+SITE = "https://veronicasilva.org"
+
+
+def build_feed(dest_root, log):
+    """Write feed.xml (RSS) from the cards on blog.html, newest first.
+    Email services (MailerLite, Mailchimp, Kit, follow.it...) read this to email subscribers."""
+    import email.utils
+    b = open(os.path.join(dest_root, "blog.html"), encoding="utf-8").read()
+    dates = {e["url"].rstrip("/"): e["date"] for e in log}
+    items = []
+    for m in re.finditer(r'<a class="post-card[^"]*" href="([^"]+)">\s*<span class="img"><img src="([^"]+)"[^>]*></span>'
+                         r'\s*<span class="body">\s*<span class="meta">.*?</span>\s*<h2>(.*?)</h2>\s*<p>(.*?)</p>', b, re.S):
+        href, img, title, desc = m.groups()
+        url = SITE + href.replace(".html", "")
+        d = dates.get(href.replace(".html", ""))
+        pub = ""
+        if d:
+            day = dt.datetime.fromisoformat(d).replace(hour=7, tzinfo=TZ)
+            pub = f"<pubDate>{email.utils.format_datetime(day)}</pubDate>"
+        t = html.escape(text_of(title))
+        items.append(f"""  <item>
+    <title>{t}</title>
+    <link>{url}</link>
+    <guid isPermaLink="true">{url}</guid>
+    {pub}
+    <description>{html.escape(text_of(desc))}</description>
+    <enclosure url="{SITE + img}" type="image/jpeg" length="0"/>
+  </item>""")
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Reflections on the journey | Rev. Veronica Silva</title>
+  <link>{SITE}/blog</link>
+  <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Stories, teachings and simple practices from Rev. Veronica Silva's talks, for finding your way back to love.</description>
+  <language>en-us</language>
+{chr(10).join(items)}
+</channel>
+</rss>
+"""
+    open(os.path.join(dest_root, "feed.xml"), "w", encoding="utf-8").write(feed)
+
+
 def is_release_time(now):
     return now.weekday() == RELEASE_WEEKDAY and now.hour >= RELEASE_HOUR
 
@@ -265,6 +329,7 @@ def main():
 
     turn_on_blog_links(dest)
     update_latest_link(dest, slug, title)
+    update_home_feature(dest, slug, cover, alt, meta, title, desc)
 
     if dry:
         print(f"DRY RUN: would publish '{title}' as /blog/{slug} ({minutes} min read, cover {cover}).")
@@ -276,6 +341,7 @@ def main():
         os.remove(img)
     log.append({"date": now.date().isoformat(), "title": title, "url": f"/blog/{slug}"})
     json.dump(log, open(LOG, "w"), indent=2)
+    build_feed(dest, log)
     print(f"Published '{title}' as /blog/{slug}.")
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as fh:
         fh.write(f"title={title}\n")
