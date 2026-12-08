@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "blog-queue")
 LOG = os.path.join(ROOT, "tools", "published.json")
 TZ = ZoneInfo("America/Los_Angeles")
-RELEASE_WEEKDAY = 2  # Monday=0 ... Wednesday=2
+RELEASE_WEEKDAYS = (2, 6)  # Wednesday and Sunday (Monday is 0)
 RELEASE_HOUR = 7
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif")
 DEFAULT_COVER = "/assets/blog/default-cover.jpg"
@@ -255,7 +255,7 @@ def build_feed(dest_root, log):
 
 
 def is_release_time(now):
-    return now.weekday() == RELEASE_WEEKDAY and now.hour >= RELEASE_HOUR
+    return now.weekday() in RELEASE_WEEKDAYS and now.hour >= RELEASE_HOUR
 
 
 def main():
